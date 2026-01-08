@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mythical Creatures - Philippine Mythology</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #fcfcfc 0%, #181815 100%); 
+            font-family: 'Roboto', sans-serif; 
+            color: #333; 
+        }
+        .container { 
+            animation: fadeIn 1s ease-in-out; 
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .card { 
+            transition: all 0.3s ease; 
+            border: none; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            border-radius: 15px; 
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2); 
+            filter: brightness(1.05); 
+        }
+        .card-img-top { 
+            border-radius: 15px 15px 0 0; 
+            height: 200px; 
+            object-fit: cover; 
+        }
+        .btn-custom { 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            animation: pulse 2s infinite; 
+        }
+        @keyframes pulse { 0% { box-shadow: 0 4px 8px rgba(0,0,0,0.2); } 50% { box-shadow: 0 6px 12px rgba(0,0,0,0.3); } 100% { box-shadow: 0 4px 8px rgba(0,0,0,0.2); } }
+        .btn-custom:hover { 
+            transform: scale(1.05); 
+        }
+        h1 { font-family: 'Playfair Display', serif; color: #007bff; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Philippine Mythology</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="creatures.html">Mythical Creatures</a></li>
+                    <li class="nav-item"><a class="nav-link" href="stories.html">Stories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1>Mythical Creatures</h1>
+        <p>Philippine folklore is filled with creatures that blend the human, animal, and supernatural. Here are some key ones:</p>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card" data-bs-toggle="tooltip" data-bs-placement="top" title="Hover to learn more!">
+                    <img src="Aswang.webp" class="card-img-top" alt="Aswang">
+                    <div class="card-body">
+                        <h5 class="card-title">Aswang</h5>
+                        <p class="card-text">A shape-shifting creature, often a vampire-like being that preys on the living. Originating from Visayan folklore, it's said to transform into animals to hunt.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card" data-bs-toggle="tooltip" data-bs-placement="top" title="Hover to learn more!">
+                    <img src="Kapre.webp" class="card-img-top" alt="Kapre">
+                    <div class="card-body">
+                        <h5 class="card-title">Kapre</h5>
+                        <p class="card-text">A giant, tree-dwelling creature that smokes cigars and tricks humans. From Tagalog myths, it's often benevolent but mischievous.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card" data-bs-toggle="tooltip" data-bs-placement="top" title="Hover to learn more!">
+                    <img src="Tikbalang.webp" class="card-img-top" alt="Tikbalang">
+                    <div class="card-body">
+                        <h5 class="card-title">Tikbalang</h5>
+                        <p class="card-text">A horse-headed humanoid that leads travelers astray in forests. Part of Visayan and Tagalog lore, it can be outwitted by wearing clothes inside-out.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="stories.html" class="btn btn-primary btn-lg btn-custom">Proceed to Explore Stories</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>

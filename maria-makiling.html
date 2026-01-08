@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Legend of Maria Makiling - Philippine Mythology</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #f4f1e8 0%, #e8f4f8 100%); 
+            font-family: 'Roboto', sans-serif; 
+            color: #333; 
+            position: relative; 
+            overflow-x: hidden; 
+        }
+        body::before { 
+            content: ''; 
+            position: fixed; 
+            top: 0; left: 0; right: 0; bottom: 0; 
+            background: radial-gradient(circle, rgba(40,167,69,0.1) 0%, transparent 70%); 
+            animation: floatParticles 15s ease-in-out infinite; 
+            pointer-events: none; 
+            z-index: -1; 
+        }
+        @keyframes floatParticles { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(10deg); } }
+        .container { 
+            animation: fadeIn 1s ease-in-out; 
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .story-image { 
+            max-width: 100%; 
+            height: auto; 
+            margin-bottom: 15px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: transform 0.4s ease, filter 0.4s ease; 
+        }
+        .story-image:hover { 
+            transform: scale(1.1) rotate(3deg); 
+            filter: brightness(1.2) drop-shadow(0 0 20px rgba(40,167,69,0.5)); 
+        }
+        .story-section { 
+            margin-bottom: 20px; 
+            padding: 20px; 
+            background: rgba(255,255,255,0.9); 
+            border-radius: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: all 0.3s ease; 
+            opacity: 0; 
+            animation: staggerSection 1s ease-out forwards; 
+        }
+        .story-section:nth-child(1) { animation-delay: 0.5s; }
+        .story-section:nth-child(2) { animation-delay: 1s; }
+        .story-section:nth-child(3) { animation-delay: 1.5s; }
+        @keyframes staggerSection { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(30px); } }
+        .story-section:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 16px rgba(0,123,255,0.3); 
+            filter: drop-shadow(0 0 10px rgba(0,123,255,0.4)); 
+        }
+        .typing { 
+            border-right: 2px solid #007bff; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            animation: typing 4s steps(500, end), blink-caret 0.75s step-end infinite; /* Fixed: Increased steps to 500 to match text length */
+        }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: #007bff; } }
+        .btn-custom { 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            animation: magicPulse 2.5s infinite; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        @keyframes magicPulse { 
+            0%, 100% { box-shadow: 0 4px 8px rgba(40,167,69,0.2); } 
+            50% { box-shadow: 0 6px 12px rgba(0,123,255,0.3); } 
+        }
+        .btn-custom::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: -100%; width: 100%; height: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); 
+            transition: left 0.5s; 
+        }
+        .btn-custom:hover::before { left: 100%; }
+        .btn-custom:hover { 
+            transform: scale(1.1); 
+            filter: brightness(1.2); 
+        }
+        .btn-custom:active { 
+            animation: sparkle 0.4s ease; 
+        }
+        @keyframes sparkle { 0% { transform: scale(1); } 50% { transform: scale(1.2); filter: brightness(1.5); } 100% { transform: scale(1); } }
+        h1, h2 { font-family: 'Playfair Display', serif; color: #007bff; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Philippine Mythology</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="creatures.html">Mythical Creatures</a></li>
+                    <li class="nav-item"><a class="nav-link" href="stories.html">Stories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1>The Legend of Maria Makiling</h1>
+        <img src="Makiling.webp" class="story-image" alt="Maria Makiling" data-bs-toggle="tooltip" data-bs-placement="top" title="Hover to see Maria's mystical glow!">
+        
+        <div class="story-section" data-bs-toggle="tooltip" data-bs-placement="left" title="The heart of the tale unfolds here!">
+            <h2>The Tale</h2>
+            <p class="typing">In the lush forests of Mount Makiling in Laguna, Philippines, lived Maria Makiling, a beautiful diwata (fairy) who guarded the mountain's treasures. One day, a greedy farmer named Juan ventured into her domain, chopping down trees and stealing fruits without permission. Maria appeared as a stunning woman, warning him of the consequences. But Juan, blinded by greed, ignored her and continued his plunder. As punishment, Maria caused a storm that flooded his fields, teaching him respect for nature. In another tale, she aided a kind village girl by granting wishes, but only after the girl showed gratitude and care for the land. Maria's stories highlight her dual role as protector and punisher.</p>
+        </div>
+        
+        <div class="story-section" data-bs-toggle="tooltip" data-bs-placement="left" title="Meet the characters of the legend!">
+            <h2>Key Characters</h2>
+            <ul>
+                <li><strong>Maria Makiling</strong>: The benevolent fairy guardian of the mountain, symbolizing nature's beauty and power.</li>
+                <li><strong>Juan</strong>: A greedy farmer representing human hubris and disrespect for the environment.</li>
+                <li><strong>The Village Girl</strong>: A kind-hearted figure who embodies harmony with nature.</li>
+            </ul>
+        </div>
+        
+        <div class="story-section" data-bs-toggle="tooltip" data-bs-placement="left" title="What wisdom does this story teach?">
+            <h2>Lessons Learned</h2>
+            <ul>
+                <li>Respect and balance with nature are essential for harmony.</li>
+                <li>Greed leads to misfortune, while kindness brings rewards.</li>
+            </ul>
+        </div>
+        
+        <a href="stories.html" class="btn btn-secondary btn-custom">Back to Stories</a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Read Aloud Feature for Stories
+        const readAloudBtn = document.createElement('button');
+        readAloudBtn.textContent = 'Read Aloud';
+        readAloudBtn.className = 'btn btn-success btn-custom mt-3';
+        readAloudBtn.setAttribute('data-bs-toggle', 'tooltip');
+        readAloudBtn.setAttribute('data-bs-placement', 'top');
+        readAloudBtn.setAttribute('title', 'Listen to the tale come alive!');
+        readAloudBtn.addEventListener('click', function() {
+            const storyText = document.querySelector('.story-section h2 + p').textContent; // Grabs the main tale paragraph
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(storyText);
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Sorry, your browser does not support text-to-speech.');
+            }
+        });
+        document.querySelector('.container').appendChild(readAloudBtn);
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>

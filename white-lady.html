@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Legend of the White Lady - Philippine Mythology</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #181815 0%, #e8f4f8 100%); 
+            font-family: 'Roboto', sans-serif; 
+            color: #333; 
+            position: relative; 
+            overflow-x: hidden; 
+        }
+        body::before { 
+            content: ''; 
+            position: fixed; 
+            top: 0; left: 0; right: 0; bottom: 0; 
+            background: radial-gradient(circle, rgba(255,193,7,0.1) 0%, transparent 70%); 
+            animation: floatParticles 15s ease-in-out infinite; 
+            pointer-events: none; 
+            z-index: -1; 
+        }
+        @keyframes floatParticles { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(10deg); } }
+        .container { 
+            animation: fadeIn 1s ease-in-out; 
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .story-image { 
+            max-width: 100%; 
+            height: auto; 
+            margin-bottom: 15px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: transform 0.4s ease, filter 0.4s ease; 
+        }
+        .story-image:hover { 
+            transform: scale(1.1) rotate(3deg); 
+            filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,193,7,0.5)); 
+        }
+        .story-section { 
+            margin-bottom: 20px; 
+            padding: 20px; 
+            background: rgba(255,255,255,0.9); 
+            border-radius: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: all 0.3s ease; 
+            opacity: 0; 
+            animation: staggerSection 1s ease-out forwards; 
+        }
+        .story-section:nth-child(1) { animation-delay: 0.5s; }
+        .story-section:nth-child(2) { animation-delay: 1s; }
+        .story-section:nth-child(3) { animation-delay: 1.5s; }
+        @keyframes staggerSection { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(30px); } }
+        .story-section:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 16px rgba(0,123,255,0.3); 
+            filter: drop-shadow(0 0 10px rgba(0,123,255,0.4)); 
+        }
+        .typing { 
+            border-right: 2px solid #007bff; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            animation: typing 4s steps(500, end), blink-caret 0.75s step-end infinite; /* Adjusted steps to ~500 for full text */
+        }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: #007bff; } }
+        .btn-custom { 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            animation: magicPulse 2.5s infinite; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        @keyframes magicPulse { 
+            0%, 100% { box-shadow: 0 4px 8px rgba(255,193,7,0.2); } 
+            50% { box-shadow: 0 6px 12px rgba(0,123,255,0.3); } 
+        }
+        .btn-custom::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: -100%; width: 100%; height: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); 
+            transition: left 0.5s; 
+        }
+        .btn-custom:hover::before { left: 100%; }
+        .btn-custom:hover { 
+            transform: scale(1.1); 
+            filter: brightness(1.2); 
+        }
+        .btn-custom:active { 
+            animation: sparkle 0.4s ease; 
+        }
+        @keyframes sparkle { 0% { transform: scale(1); } 50% { transform: scale(1.2); filter: brightness(1.5); } 100% { transform: scale(1); } }
+        h1, h2 { font-family: 'Playfair Display', serif; color: #007bff; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Philippine Mythology</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="creatures.html">Mythical Creatures</a></li>
+                    <li class="nav-item"><a class="nav-link" href="stories.html">Stories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1>The Legend of the White Lady</h1>
+        <img src="White-LadyPic.webp" class="story-image" alt="White Lady" data-bs-toggle="tooltip" data-bs-placement="top" title="Hover to see the White Lady's eerie glow!">
+        
+        <div class="story-section" data-bs-toggle="tooltip" data-bs-placement="left" title="The heart of the tale unfolds here!">
+            <h2>The Tale</h2>
+            <p class="typing">Along the winding roads of Balete Drive in Manila, the White Lady haunts the night—a ghostly woman dressed in flowing white, her face pale and sorrowful. Legend says she was a beautiful bride-to-be who died tragically in a car accident on her wedding day, betrayed by her fiancé who fled with another. Her spirit, unable to find peace, now wanders the roads, appearing to drivers as a hitchhiker or a figure in distress. Those who pick her up or encounter her often meet misfortune, like sudden crashes or eerie disappearances. One driver, a kind-hearted man named Jose, saw her and, instead of fleeing, offered prayers and left flowers at the site of her supposed accident. The White Lady vanished, and Jose drove safely home, his act of compassion breaking the cycle. This urban legend blends indigenous beliefs in restless spirits with modern tales of caution.</p>
+        </div>
+        
+        <div class="story-section" data-bs-toggle="tooltip" data-bs-placement="left" title="Meet the characters of the legend!">
+            <h2>Key Characters</h2>
+            <ul>
+                <li><strong>The White Lady</strong>: A tragic ghost seeking justice or peace, embodying lost love and betrayal.</li>
+                <li><strong>Jose</strong>: A compassionate driver who shows mercy and breaks the curse.</li>
+                <li><strong>The Betrayed Fiancé</strong>: The source of her sorrow, representing human deceit.</li>
+            </ul>
+        </div>
+        
+        <div class="story-section" data-bs-toggle="tooltip" data-bs-placement="left" title="What wisdom does this story teach?">
+            <h2>Lessons Learned</h2>
+            <ul>
+                <li>Unresolved grief can haunt the living; compassion and remembrance bring peace.</li>
+                <li>Caution on roads at night and respect for the supernatural prevent danger.</li>
+            </ul>
+        </div>
+        
+        <a href="stories.html" class="btn btn-secondary btn-custom">Back to Stories</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Read Aloud Feature for Stories
+        const readAloudBtn = document.createElement('button');
+        readAloudBtn.textContent = 'Read Aloud';
+        readAloudBtn.className = 'btn btn-success btn-custom mt-3';
+        readAloudBtn.setAttribute('data-bs-toggle', 'tooltip');
+        readAloudBtn.setAttribute('data-bs-placement', 'top');
+        readAloudBtn.setAttribute('title', 'Listen to the tale come alive!');
+        readAloudBtn.addEventListener('click', function() {
+            const storyText = document.querySelector('.story-section h2 + p').textContent; // Grabs the main tale paragraph
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(storyText);
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Sorry, your browser does not support text-to-speech.');
+            }
+        });
+        document.querySelector('.container').appendChild(readAloudBtn);
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>

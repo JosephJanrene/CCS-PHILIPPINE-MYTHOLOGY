@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories about the Myths - Philippine Mythology</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #f4f1e8 0%, #1b1f23 100%); 
+            font-family: 'Roboto', sans-serif; 
+            color: #333; 
+            transition: background 0.5s ease; 
+            position: relative; 
+            overflow-x: hidden; 
+        }
+        body::before { 
+            content: ''; 
+            position: fixed; 
+            top: 0; left: 0; right: 0; bottom: 0; 
+            background: radial-gradient(circle, rgba(0,123,255,0.1) 0%, transparent 70%); 
+            animation: parallax 20s ease-in-out infinite; 
+            pointer-events: none; 
+            z-index: -1; 
+        }
+        @keyframes parallax { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+        .container { 
+            animation: fadeIn 1s ease-in-out; 
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .accordion-item { 
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+            border: none; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            border-radius: 15px; 
+            margin-bottom: 15px; 
+            opacity: 0; 
+            animation: staggerFade 0.8s ease-out forwards; 
+        }
+        .accordion-item:nth-child(1) { animation-delay: 0.2s; }
+        .accordion-item:nth-child(2) { animation-delay: 0.4s; }
+        .accordion-item:nth-child(3) { animation-delay: 0.6s; }
+        .accordion-item:nth-child(4) { animation-delay: 0.8s; }
+        @keyframes staggerFade { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(30px); } }
+        .accordion-item:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            box-shadow: 0 12px 24px rgba(21, 21, 21, 0.757); 
+            filter: drop-shadow(0 0 10px rgba(12, 12, 12, 0.802)); 
+        }
+        .accordion-button { 
+            background: linear-gradient(90deg, #007bff, #28a745); 
+            color: white; 
+            border-radius: 15px 15px 0 0; 
+            font-family: 'Playfair Display', serif; 
+            transition: all 0.3s ease; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .accordion-button::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: -100%; width: 100%; height: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); 
+            transition: left 0.5s; 
+        }
+        .accordion-button:hover::before { left: 100%; }
+        .accordion-button:not(.collapsed) { 
+            background: linear-gradient(90deg, #007bff, #28a745); 
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2); 
+        }
+        .accordion-collapse { 
+            animation: bounceIn 0.5s ease-out; 
+        }
+        @keyframes bounceIn { 0% { opacity: 0; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.05); } 100% { transform: scale(1); } }
+        .story-image { 
+            max-width: 100%; 
+            height: auto; 
+            margin-bottom: 15px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: transform 0.3s ease; 
+        }
+        .story-image:hover { 
+            transform: scale(1.1) rotate(2deg); 
+        }
+        .btn-custom { 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            animation: rainbowPulse 3s infinite; 
+            position: relative; 
+        }
+        @keyframes rainbowPulse { 
+            0%, 100% { box-shadow: 0 4px 8px rgba(23, 24, 25, 0.2); } 
+            25% { box-shadow: 0 4px 8px rgba(40,167,69,0.2); } 
+            50% { box-shadow: 0 4px 8px rgba(255,193,7,0.2); } 
+            75% { box-shadow: 0 4px 8px rgba(220,53,69,0.2); } 
+        }
+        .btn-custom:hover { 
+            transform: scale(1.1); 
+            filter: brightness(1.2); 
+        }
+        .btn-custom:active { 
+            animation: sparkle 0.3s ease; 
+        }
+        @keyframes sparkle { 0% { transform: scale(1); } 50% { transform: scale(1.2); filter: brightness(1.5); } 100% { transform: scale(1); } }
+        h1 { font-family: 'Playfair Display', serif; color: #007bff; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .dark-mode { background: linear-gradient(135deg, #2c3e50 0%, #1b1f23 100%); color: #ecf0f1; }
+        .dark-mode .accordion-button { background: linear-gradient(90deg, #2c3e50, #1b1f23); }
+        .dark-mode .accordion-item:hover { box-shadow: 0 12px 24px rgba(52,73,94,0.5); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Philippine Mythology</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="creatures.html">Mythical Creatures</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="stories.html">Stories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1>Stories about the Myths</h1>
+        <p>Philippine myths often explain creation, morality, and nature through captivating tales. Below, explore summaries of classic stories. Click "Read Full Story" to dive into the complete tale on its own page!</p>
+        
+        <div class="text-center mb-4">
+            <button id="darkModeToggle" class="btn btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Switch to dark mode for a mystical vibe!">Toggle Dark Mode</button>
+        </div>
+        
+        <div class="accordion" id="storiesAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#story1" data-bs-toggle="tooltip" data-bs-placement="right" title="Click to reveal Maria Makiling's tale!">
+                        The Legend of Maria Makiling
+                    </button>
+                </h2>
+                <div id="story1" class="accordion-collapse collapse show" data-bs-parent="#storiesAccordion">
+                    <div class="accordion-body">
+                        <img src="Makiling.webp" class="story-image" alt="Maria Makiling">
+                        <p>In the lush forests of Mount Makiling, Maria Makiling, a beautiful diwata, guards the mountain's treasures and teaches lessons on respect for nature.</p>
+                        <a href="maria-makiling.html" class="btn btn-primary btn-custom">Read Full Story</a>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#story2" data-bs-toggle="tooltip" data-bs-placement="right" title="Click to reveal the Dwende's mischief!">
+                        The Legend of the Dwende
+                    </button>
+                </h2>
+                <div id="story2" class="accordion-collapse collapse" data-bs-parent="#storiesAccordion">
+                    <div class="accordion-body">
+                        <img src="Dwende.webp" class="story-image" alt="Dwende">
+                        <p>A mischievous dwarf creature from Filipino folklore that lives in homes or trees, teaching lessons about respect and the dangers of greed.</p>
+                        <a href="dwende.html" class="btn btn-primary btn-custom">Read Full Story</a>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#story3" data-bs-toggle="tooltip" data-bs-placement="right" title="Click to reveal the White Lady's haunting story!">
+                        The Legend of the White Lady
+                    </button>
+                </h2>
+                <div id="story3" class="accordion-collapse collapse" data-bs-parent="#storiesAccordion">
+                    <div class="accordion-body">
+                        <img src="White-LadyPic.webp" class="story-image" alt="White Lady">
+                        <p>The haunting tale of a ghostly woman in white, often seen on roads, symbolizing lost love and the perils of the night.</p>
+                        <a href="white-lady.html" class="btn btn-primary btn-custom">Read Full Story</a>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#story4" data-bs-toggle="tooltip" data-bs-placement="right" title="Click to reveal the Manananggal's terror!">
+                        The Legend of the Manananggal
+                    </button>
+                </h2>
+                <div id="story4" class="accordion-collapse collapse" data-bs-parent="#storiesAccordion">
+                    <div class="accordion-body">
+                        <img src="Manananggal.webp" class="story-image" alt="Manananggal">
+                        <p>A terrifying self-segmenting creature from Visayan folklore that separates its body to fly and prey on the vulnerable, warning of the dangers of witchcraft and the night.</p>
+                        <a href="manananggal.html" class="btn btn-primary btn-custom">Read Full Story</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Dark Mode Toggle
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>
